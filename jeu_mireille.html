@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Oracle de Mireille ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #8B5A96 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .title {
+            color: white;
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: titleMystic 6s ease-in-out infinite;
+        }
+
+        @keyframes titleMystic {
+            0%, 100% { opacity: 0.9; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+            50% { opacity: 1; text-shadow: 0 0 25px rgba(255,255,255,0.8), 0 0 50px rgba(255,255,255,0.4); }
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+
+        .oracle-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .oracle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .question-number {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            color: white;
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .option.selected {
+            background: rgba(255,255,255,0.3);
+            border-color: white;
+            transform: scale(1.02);
+        }
+
+        .oracle-result {
+            display: none;
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            color: #333;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .oracle-result.show {
+            display: block;
+            animation: resultAppear 1s ease-out;
+        }
+
+        @keyframes resultAppear {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .result-title {
+            font-size: 24px;
+            color: #6a1b9a;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .result-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .fun-fact {
+            background: linear-gradient(45deg, #e3f2fd, #f3e5f5);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #6a1b9a;
+        }
+
+        .fun-fact h4 {
+            color: #6a1b9a;
+            margin-bottom: 10px;
+        }
+
+        .mystic-symbols {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            color: rgba(255,255,255,0.3);
+            font-size: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .symbol-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .symbol-2 { top: 20%; right: 15%; animation-delay: 1s; }
+        .symbol-3 { bottom: 10%; left: 20%; animation-delay: 2s; }
+        .symbol-4 { bottom: 20%; right: 10%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+
+        .crystal-ball {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: crystalGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes crystalGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.1); }
+            50% { box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 40px rgba(255,255,255,0.3); }
+        }
+
+        .final-result {
+            display: none;
+            text-align: center;
+        }
+
+        .final-result.show {
+            display: block;
+            animation: finalAppear 1.5s ease-out;
+        }
+
+        @keyframes finalAppear {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .restart-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 12px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .music-control:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        .music-control.playing {
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="mystic-symbols symbol-1">✨</div>
+    <div class="mystic-symbols symbol-2">🔮</div>
+    <div class="mystic-symbols symbol-3">⭐</div>
+    <div class="mystic-symbols symbol-4">🌙</div>
+
+    <!-- Contrôle de musique -->
+    <div class="music-control" id="musicControl" onclick="toggleMusic()">🎵</div>
+    
+    <!-- Audio invisible -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <!-- Tu peux remplacer par tes propres fichiers audio -->
+        <source src="test.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="header">
+            <div class="crystal-ball"></div>
+            <h1 class="title">🔮 L'Oracle de Mireille ✨</h1>
+            <p class="subtitle">Découvre ta personnalité secrète et ton avenir...</p>
+        </div>
+
+        <div id="questionnaire">
+            <!-- Les questions apparaîtront ici -->
+        </div>
+
+        <div class="final-result" id="finalResult">
+            <div class="oracle-card">
+                <h2 class="result-title">🌟 Tes Révélations Mystiques 🌟</h2>
+                <div class="result-text" id="finalPrediction"></div>
+                <button class="restart-btn" onclick="restartOracle()">🔮 Nouvelle consultation</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Questions variées pour connaître ses goûts ET découvertes intéressantes
+        const oracleQuestions = [
+            {
+                question: "L'univers révèle ton essence... Quel moment de l'année reflète le mieux ton âme ?",
+                options: [
+                    "Saison sèche - clarté et détermination",
+                    "Début de l'hivernage - renouveau et espoir", 
+                    "Pleine saison des pluies - abondance et générosité",
+                    "Fin d'hivernage - récoltes et accomplissement"
+                ],
+                insight: "personality_season",
+                funFact: "Saviez-vous que le moment de l'année où on se sent le mieux révèle notre rythme naturel d'énergie ?"
+            },
+            {
+                question: "Les astres questionnent ton âme sociale... Dans un groupe, tu es naturellement...",
+                options: [
+                    "Celle qui fait rire tout le monde",
+                    "Celle qui écoute et conseille",
+                    "Celle qui organise et motive", 
+                    "Celle qui observe et réfléchit"
+                ],
+                insight: "social_role",
+                funFact: "Fait fascinant : Notre rôle social est souvent déterminé dans les 5 premières minutes d'une interaction !"
+            },
+            {
+                question: "Mercure révèle tes goûts... Ton environnement idéal pour te ressourcer ?",
+                options: [
+                    "Bord du fleuve au coucher de soleil",
+                    "Sous un grand baobab mdr je me demande si tu connais le baobab??",
+                    "Dans un Marché animé",
+                    "Collines"
+                ],
+                insight: "environment_preference",
+                funFact: "Incroyable : Notre environnement préféré révèle notre type de stimulation optimale pour la créativité !"
+            },
+            {
+                question: "Jupiter interroge ton esprit... Comment traites-tu les nouveautés dans ta vie ?",
+                options: [
+                    "Je plonge avec enthousiasme",
+                    "J'observe d'abord, puis j'agis",
+                    "Je demande conseil à mes proches",
+                    "Je fais confiance à mon instinct"
+                ],
+                insight: "change_approach",
+                funFact: "Étonnant : La façon dont on aborde le changement prédit notre succès dans 73% des nouveaux projets !"
+            },
+            {
+                question: "Vénus dévoile tes mystères... Que fais-tu quand quelqu'un te surprend agréablement ?",
+                options: [
+                    "Je le remercie avec un grand sourire",
+                    "Je me demande pourquoi il a fait ça",
+                    "Je cherche comment lui rendre la pareille",
+                    "Je garde ce moment précieusement en mémoire"
+                ],
+                insight: "surprise_reaction",
+                funFact: "Fascinant : Notre réaction aux surprises révèle notre niveau de confiance en nous et en autrui !"
+            },
+            {
+                question: "Mars explore ton courage... Face à un défi qui te passionne vraiment ?",
+                options: [
+                    "Je fonce, même si c'est risqué",
+                    "Je prépare un plan détaillé d'abord",
+                    "Je cherche des alliés pour m'accompagner",
+                    "Je commence petit pour tester"
+                ],
+                insight: "challenge_style",
+                funFact: "Révélation : Notre stratégie face aux défis détermine notre type de leadership naturel !"
+            },
+            {
+                question: "Saturne questionne ta sagesse... Si tu pouvais maîtriser un super-pouvoir ?",
+                options: [
+                    "Lire dans les pensées",
+                    "Voyager dans le temps",
+                    "Devenir invisible",
+                    "Repartir a Lomé avec les memes personnes tout en sachant que chacun garde sa place"
+                    
+                ],
+                insight: "superpower_desire",
+                funFact: "Surprenant : Le super-pouvoir qu'on choisit révèle notre plus grand besoin psychologique inconscient !"
+            },
+            {
+                question: "Neptune révèle tes désirs cachés... Si tu avais une soirée parfaite avec quelqu'un qui te plaît vraiment ?",
+                options: [
+                    "Resto sympa et longue discussion",
+                    "Balade romantique sous les étoiles",
+                    "Soirée film cosy à la maison",
+                    "Activité fun et spontanée ensemble"
+                ],
+                insight: "ideal_evening",
+                funFact: "Révélation : Notre soirée idéale révèle notre langage d'amour principal et nos besoins relationnels !"
+            },
+            {
+                question: "Pluton dévoile tes rêves secrets... Si tu pouvais passer une journée entière avec la personne de ton choix, que feriez-vous ?",
+                options: [
+                    "Explorer de nouveaux endroits ensemble",
+                    "Rester tranquilles et discuter de tout",
+                    "Faire des activités amusantes et rire",
+                    "Créer des souvenirs magiques ensemble"
+                ],
+                insight: "dream_day_activity",
+                funFact: "Mystère révélé : Notre journée idéale montre notre façon d'exprimer l'affection et la complicité !"
+            },
+            {
+                question: "L'oracle final... Quelle serait ta réaction si quelqu'un créait quelque chose de spécial juste pour toi ?",
+                options: [
+                    "Je serais touchée et curieuse de savoir pourquoi",
+                    "J'apprécierais l'attention et l'effort",
+                    "Je me demanderais ce qu'il attend en retour",
+                    "Je serais émue par la délicatesse du geste"
+                ],
+                insight: "gesture_reaction",
+                funFact: "Fascinant : Notre réaction finale aux gestes révèle notre ouverture aux nouvelles connexions !"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let answers = {};
+        let musicPlaying = false;
+
+        // Gestion de la musique
+        function toggleMusic() {
+            const music = document.getElementById('backgroundMusic');
+            const control = document.getElementById('musicControl');
+            
+            if (musicPlaying) {
+                music.pause();
+                control.textContent = '🎵';
+                control.classList.remove('playing');
+                musicPlaying = false;
+            } else {
+                // Forcer le rechargement de la source
+                music.load();
+                music.play().then(() => {
+                    control.textContent = '🔇';
+                    control.classList.add('playing');
+                    musicPlaying = true;
+                }).catch(e => {
+                    // Si ça marche pas, on laisse juste le bouton visible
+                    control.textContent = '🎵';
+                    control.style.opacity = '0.7';
+                    console.log('Musique non disponible');
+                });
+            }
+        }
+
+        // Démarrer la musique discrètement après interaction
+        function startMusicAfterInteraction() {
+            const music = document.getElementById('backgroundMusic');
+            const control = document.getElementById('musicControl');
+            
+            if (!musicPlaying) {
+                setTimeout(() => {
+                    // Forcer le rechargement
+                    music.load();
+                    music.play().then(() => {
+                        control.textContent = '🔇';
+                        control.classList.add('playing');
+                        musicPlaying = true;
+                    }).catch(e => {
+                        // Si ça marche pas, on laisse juste le bouton visible
+                        control.style.opacity = '1';
+                    });
+                }, 1500);
+            }
+        }
+
+        function showQuestion(index) {
+            const question = oracleQuestions[index];
+            const questionnaire = document.getElementById('questionnaire');
+            
+            questionnaire.innerHTML = `
+                <div class="oracle-card">
+                    <div class="question-number">Question ${index + 1} sur ${oracleQuestions.length}</div>
+                    <div class="question">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((option, i) => 
+                            `<div class="option" onclick="selectAnswer(${i}, '${question.insight}', \`${question.funFact.replace(/`/g, "'")}\`)">${option}</div>`
+                        ).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAnswer(answerIndex, insight, funFact) {
+            // Sauvegarder la réponse
+            answers[insight] = {
+                index: answerIndex,
+                text: oracleQuestions[currentQuestionIndex].options[answerIndex]
+            };
+
+            // Effet visuel
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.style.pointerEvents = 'none');
+            options[answerIndex].classList.add('selected');
+
+            // Démarrer la musique après la première interaction
+            if (currentQuestionIndex === 0) {
+                startMusicAfterInteraction();
+            }
+
+            // Afficher le fun fact
+            setTimeout(() => {
+                const questionnaire = document.getElementById('questionnaire');
+                const funFactDiv = document.createElement('div');
+                funFactDiv.className = 'fun-fact';
+                funFactDiv.innerHTML = `
+                    <h4>💡 Le saviez-vous ?</h4>
+                    <p>${funFact}</p>
+                `;
+                questionnaire.appendChild(funFactDiv);
+                
+                // Passer à la question suivante
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < oracleQuestions.length) {
+                        showQuestion(currentQuestionIndex);
+                    } else {
+                        showFinalResult();
+                    }
+                }, 2500);
+            }, 1000);
+        }
+
+        function showFinalResult() {
+            document.getElementById('questionnaire').style.display = 'none';
+            
+            // Générer la prédiction personnalisée
+            const prediction = generatePersonalizedPrediction();
+            document.getElementById('finalPrediction').innerHTML = prediction;
+            document.getElementById('finalResult').classList.add('show');
+
+            // Log des réponses pour toi (en développement)
+            console.log('Profil de Mireille:', answers);
+            
+            // Envoyer les réponses par email
+            fetch('https://formspree.io/f/xnnzevdq', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    message: 'Réponses de Mireille',
+                    data: JSON.stringify(answers)
+                })
+            });
+        }
+
+        function generatePersonalizedPrediction() {
+            let prediction = `<p><strong>Mireille, l'oracle révèle ta personnalité unique ! ✨</strong></p>`;
+            
+            // Analyser sa personnalité
+            if (answers.personality_season) {
+                const seasons = ["optimiste et pleine de vie", "énergique et passionnée", "mystérieuse et réfléchie", "profonde et authentique"];
+                prediction += `<p>Ton essence spirituelle : Tu es ${seasons[answers.personality_season.index]}. Cette énergie attire naturellement les âmes compatibles. 🌟</p>`;
+            }
+
+            if (answers.social_role) {
+                const roles = ["l'âme qui illumine", "le cœur qui apaise", "la force qui guide", "l'esprit qui inspire"];
+                prediction += `<p>Ton don social : Tu es ${roles[answers.social_role.index]}. Les gens se sentent bien en ta présence. 💫</p>`;
+            }
+
+            if (answers.surprise_reaction && answers.gesture_reaction) {
+                const reactions = [
+                    "Tu accueilles les attentions avec grâce et curiosité",
+                    "Tu analyses les intentions avec ta sagesse naturelle", 
+                    "Tu cherches toujours l'équilibre dans les échanges",
+                    "Tu ressens profondément la beauté des gestes sincères"
+                ];
+                prediction += `<p>Ton cœur révélé : ${reactions[answers.gesture_reaction.index]}. Cela rend les connexions authentiques avec toi très précieuses. 💕</p>`;
+            }
+
+            // Prédiction mystérieuse
+            prediction += `<div class="fun-fact">
+                <h4>🔮 Message des étoiles</h4>
+                <p>Une personne de ton entourage pense à toi plus souvent que tu ne l'imagines. Cette personne apprécie ta personnalité unique et cherche à te connaître davantage. Les signes se multiplient... Ouvre ton cœur aux synchronicités ! ✨</p>
+            </div>`;
+
+            // Ajouter des conseils basés sur ses réponses
+            if (answers.challenge_style) {
+                const advice = [
+                    "Ton courage naturel te mènera vers de belles aventures",
+                    "Ta prudence est une force qui t'évite bien des écueils",
+                    "Ton besoin de connexion enrichit tous tes projets",
+                    "Ta sagesse progressive est une qualité rare et précieuse"
+                ];
+                prediction += `<p>Conseil de l'oracle : ${advice[answers.challenge_style.index]}. Continue à suivre cette voie ! 🌈</p>`;
+            }
+            
+            return prediction;
+        }
+
+        function restartOracle() {
+            currentQuestionIndex = 0;
+            answers = {};
+            document.getElementById('finalResult').classList.remove('show');
+            document.getElementById('questionnaire').style.display = 'block';
+            showQuestion(0);
+        }
+
+        // Démarrer l'oracle
+        showQuestion(0);
+    </script>
+</body>
+</html>
